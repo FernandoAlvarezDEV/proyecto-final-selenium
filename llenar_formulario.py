@@ -8,8 +8,10 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import Select, WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
+# pagina publicada en GitHub Pages
+URL = "https://fernandoalvarezdev.github.io/proyecto-final-selenium/"
+
 carpeta = os.path.dirname(os.path.abspath(__file__))
-ruta_formulario = os.path.join(carpeta, "formulario.html")
 ruta_imagen = os.path.join(carpeta, "foto.png")
 
 # si no existe la imagen creamos una pequeña para subirla
@@ -24,7 +26,7 @@ opciones = webdriver.ChromeOptions()
 opciones.add_experimental_option("detach", True)
 driver = webdriver.Chrome(options=opciones)
 driver.maximize_window()
-driver.get("file:///" + ruta_formulario.replace("\\", "/"))
+driver.get(URL)
 
 espera = WebDriverWait(driver, 10)
 
