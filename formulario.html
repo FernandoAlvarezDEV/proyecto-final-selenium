@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Registro de Alumnos</title>
+<style>
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #e8eef3;
+    margin: 0;
+    padding: 30px 10px;
+  }
+  .contenedor {
+    max-width: 620px;
+    margin: auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    overflow: hidden;
+  }
+  .encabezado {
+    background-color: #2f6690;
+    color: white;
+    padding: 18px 25px;
+  }
+  .encabezado h1 { margin: 0; font-size: 24px; }
+  .encabezado p { margin: 4px 0 0; font-size: 14px; color: #d6e4ef; }
+  form { padding: 20px 25px; }
+  .fila { display: flex; gap: 15px; }
+  .fila .campo { flex: 1; }
+  .campo { margin-bottom: 14px; position: relative; }
+  label.titulo {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #333;
+  }
+  input[type=text], input[type=email], input[type=number],
+  input[type=date], select, textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: #2f6690;
+    outline: none;
+  }
+  textarea { resize: vertical; height: 70px; }
+  .opciones label { margin-right: 15px; font-size: 14px; }
+  /* autocomplete */
+  #listaMaterias {
+    position: absolute;
+    background: white;
+    border: 1px solid #aaa;
+    width: 100%;
+    z-index: 5;
+    display: none;
+  }
+  #listaMaterias div { padding: 6px 8px; cursor: pointer; font-size: 14px; }
+  #listaMaterias div:hover { background: #dbe9f4; }
+  #materiasElegidas span {
+    display: inline-block;
+    background: #3a7ca5;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    margin: 5px 4px 0 0;
+  }
+  #btnEnviar {
+    background-color: #2f6690;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    font-size: 15px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  #btnEnviar:hover { background-color: #16425b; }
+  #resultado {
+    display: none;
+    margin: 0 25px 25px;
+    padding: 15px;
+    background: #eaf6ea;
+    border: 1px solid #7bb67b;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+  #resultado h3 { margin-top: 0; color: #2e6b2e; }
+  #vistaFoto { max-width: 90px; margin-top: 5px; }
+  .pie { text-align: center; font-size: 12px; color: #777; padding-bottom: 15px; }
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+  <div class="encabezado">
+    <h1>Registro de Alumnos</h1>
+    <p>Proyecto final - Programación Web</p>
+  </div>
+
+  <form id="formRegistro">
+    <div class="fila">
+      <div class="campo">
+        <label class="titulo" for="nombre">Nombre</label>
+        <input type="text" id="nombre" placeholder="Tu nombre">
+      </div>
+      <div class="campo">
+        <label class="titulo" for="apellido">Apellido</label>
+        <input type="text" id="apellido" placeholder="Tu apellido">
+      </div>
+    </div>
+
+    <div class="campo">
+      <label class="titulo" for="correo">Correo</label>
+      <input type="email" id="correo" placeholder="ejemplo@correo.com">
+    </div>
+
+    <div class="campo">
+      <label class="titulo">Género</label>
+      <div class="opciones">
+        <label><input type="radio" name="genero" id="generoM" value="Masculino"> Masculino</label>
+        <label><input type="radio" name="genero" id="generoF" value="Femenino"> Femenino</label>
+        <label><input type="radio" name="genero" id="generoO" value="Otro"> Otro</label>
+      </div>
+    </div>
+
+    <div class="fila">
+      <div class="campo">
+        <label class="titulo" for="telefono">Teléfono</label>
+        <input type="number" id="telefono" placeholder="10 dígitos">
+      </div>
+      <div class="campo">
+        <label class="titulo" for="fechaNacimiento">Fecha de nacimiento</label>
+        <input type="date" id="fechaNacimiento">
+      </div>
+    </div>
+
+    <div class="campo">
+      <label class="titulo" for="materias">Materias</label>
+      <input type="text" id="materias" placeholder="Escribe una materia..." autocomplete="off">
+      <div id="listaMaterias"></div>
+      <div id="materiasElegidas"></div>
+    </div>
+
+    <div class="campo">
+      <label class="titulo">Hobby</label>
+      <div class="opciones">
+        <label><input type="checkbox" id="hobbyDeportes" value="Deportes"> Deportes</label>
+        <label><input type="checkbox" id="hobbyLectura" value="Lectura"> Lectura</label>
+        <label><input type="checkbox" id="hobbyMusica" value="Música"> Música</label>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label class="titulo" for="imagen">Cargar imagen</label>
+      <input type="file" id="imagen" accept="image/*">
+    </div>
+
+    <div class="campo">
+      <label class="titulo" for="direccion">Dirección</label>
+      <textarea id="direccion" placeholder="Calle, número, colonia..."></textarea>
+    </div>
+
+    <div class="fila">
+      <div class="campo">
+        <label class="titulo" for="estado">Estado</label>
+        <select id="estado">
+          <option value="">-- Selecciona --</option>
+          <option value="Jalisco">Jalisco</option>
+          <option value="Nuevo León">Nuevo León</option>
+          <option value="CDMX">CDMX</option>
+          <option value="Puebla">Puebla</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label class="titulo" for="ciudad">Ciudad</label>
+        <select id="ciudad" disabled>
+          <option value="">-- Primero elige estado --</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="submit" id="btnEnviar">Enviar</button>
+  </form>
+
+  <div id="resultado"></div>
+  <div class="pie">Hecho para la clase de Programación Web</div>
+</div>
+
+<script>
+  // lista de materias para el autocompletado
+  var materias = ["Matemáticas", "Física", "Química", "Biología", "Historia",
+                  "Inglés", "Programación Web", "Base de Datos", "Computación", "Arte"];
+  var elegidas = [];
+
+  var inputMat = document.getElementById("materias");
+  var lista = document.getElementById("listaMaterias");
+
+  inputMat.addEventListener("input", function () {
+    var texto = inputMat.value.toLowerCase();
+    lista.innerHTML = "";
+    if (texto == "") { lista.style.display = "none"; return; }
+    materias.forEach(function (m) {
+      if (m.toLowerCase().indexOf(texto) != -1 && elegidas.indexOf(m) == -1) {
+        var item = document.createElement("div");
+        item.textContent = m;
+        item.className = "sugerencia";
+        item.onclick = function () {
+          elegidas.push(m);
+          var chip = document.createElement("span");
+          chip.textContent = m;
+          document.getElementById("materiasElegidas").appendChild(chip);
+          inputMat.value = "";
+          lista.style.display = "none";
+        };
+        lista.appendChild(item);
+      }
+    });
+    lista.style.display = lista.children.length > 0 ? "block" : "none";
+  });
+
+  // ciudades segun el estado
+  var ciudades = {
+    "Jalisco": ["Guadalajara", "Zapopan", "Puerto Vallarta"],
+    "Nuevo León": ["Monterrey", "San Pedro", "Apodaca"],
+    "CDMX": ["Coyoacán", "Tlalpan", "Benito Juárez"],
+    "Puebla": ["Puebla", "Cholula", "Atlixco"]
+  };
+
+  document.getElementById("estado").addEventListener("change", function () {
+    var selCiudad = document.getElementById("ciudad");
+    selCiudad.innerHTML = '<option value="">-- Selecciona --</option>';
+    if (this.value == "") { selCiudad.disabled = true; return; }
+    ciudades[this.value].forEach(function (c) {
+      var op = document.createElement("option");
+      op.value = c;
+      op.textContent = c;
+      selCiudad.appendChild(op);
+    });
+    selCiudad.disabled = false;
+  });
+
+  // al enviar mostramos los datos
+  document.getElementById("formRegistro").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var genero = document.querySelector("input[name=genero]:checked");
+    var hobbies = [];
+    document.querySelectorAll(".opciones input[type=checkbox]:checked").forEach(function (h) {
+      hobbies.push(h.value);
+    });
+    var archivo = document.getElementById("imagen").files[0];
+
+    var html = "<h3>¡Registro enviado!</h3>";
+    html += "<b>Nombre:</b> " + document.getElementById("nombre").value + " " + document.getElementById("apellido").value + "<br>";
+    html += "<b>Correo:</b> " + document.getElementById("correo").value + "<br>";
+    html += "<b>Género:</b> " + (genero ? genero.value : "-") + "<br>";
+    html += "<b>Teléfono:</b> " + document.getElementById("telefono").value + "<br>";
+    html += "<b>Fecha de nacimiento:</b> " + document.getElementById("fechaNacimiento").value + "<br>";
+    html += "<b>Materias:</b> " + elegidas.join(", ") + "<br>";
+    html += "<b>Hobby:</b> " + hobbies.join(", ") + "<br>";
+    html += "<b>Imagen:</b> " + (archivo ? archivo.name : "-") + "<br>";
+    html += "<b>Dirección:</b> " + document.getElementById("direccion").value + "<br>";
+    html += "<b>Estado / Ciudad:</b> " + document.getElementById("estado").value + ", " + document.getElementById("ciudad").value;
+    if (archivo) {
+      html += '<br><img id="vistaFoto" src="' + URL.createObjectURL(archivo) + '">';
+    }
+    var res = document.getElementById("resultado");
+    res.innerHTML = html;
+    res.style.display = "block";
+    res.scrollIntoView();
+  });
+</script>
+</body>
+</html>
